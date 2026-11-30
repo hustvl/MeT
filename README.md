@@ -18,7 +18,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://hustvl.github.io/MeT/">Project Page</a></strong>
+  <a href="https://arxiv.org/abs/2611.37432"><img src="https://img.shields.io/badge/Paper-Preprint-orange" alt="Paper: Preprint"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue" alt="License: Apache 2.0"></a>
+  <a href="https://hustvl.github.io/MeT/"><img src="https://img.shields.io/badge/Project_Page-https%3A%2F%2Fhustvl.github.io%2FMeT-purple" alt="Project Page: MeT"></a>
 </p>
 
 <p align="center">
@@ -61,11 +63,9 @@
 
 ## News
 
-- **November 27, 2026**: 🔥🔥 We’ve launched the [MeT project page](https://hustvl.github.io/MeT/). Take a look at the interactive scaling charts, detailed results, and visual showcases. Stay tuned for more updates. ☕
+- **November 30, 2026**: 🔥🔥 We’ve released the first public version of the [MeT paper](https://arxiv.org/abs/2611.37432).
 
-<!--
-- **`Paper release date`**: We’ve released the first public version of the MeT paper.
--->
+- **November 27, 2026**: 🔥🔥 We’ve launched the [MeT project page](https://hustvl.github.io/MeT/). Take a look at the interactive scaling charts, detailed results, and visual showcases. Stay tuned for more updates. ☕
 
 ## Todo
 
@@ -76,16 +76,17 @@
 
 Code and model weights will be released upon acceptance.
 
-<!--
 ## Citation
 
 ```bibtex
 @misc{xu2026met,
-  title  = {Native Scalable Memory Models with Transformers},
-  author = {Xu, Ziyang and Cascone, Lucia and Castiglione, Aniello
-            and Nappi, Michele and Liu, Wenyu and Wang, Xinggang},
-  year   = {2026},
-  url    = {https://hustvl.github.io/MeT/}
+  title         = {Native Scalable Memory Models with Transformers},
+  author        = {Xu, Ziyang and Cascone, Lucia and Castiglione, Aniello
+                   and Nappi, Michele and Liu, Wenyu and Wang, Xinggang},
+  year          = {2026},
+  eprint        = {2611.37432},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.37432}
 }
 ```
--->
