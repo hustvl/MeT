@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=16">
-  <script defer src="assets/data.js"></script>
+  <script defer src="assets/data.js?v=17"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
         <a href="#showcases">Showcases</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="paper-nav" aria-disabled="true">Read the paper</a>
+      <a class="paper-nav" href="https://arxiv.org/abs/2611.37432">Read the paper</a>
     </div>
   </header>
   <main id="main">
@@ -56,7 +56,7 @@
             <p>We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers. Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts, making persistent context an intrinsic part of the representation hierarchy. A separate hidden-state width controls memory capacity independently of backbone width and depth, while the retained state remains bounded as the input sequence grows. MeT reveals two complementary scaling trends: increasing memory capacity consistently improves accuracy at a fixed spatial backbone, and larger models deliver further gains at matched memory widths. Studies spanning three model sizes and fifteen capacity configurations demonstrate these gains with compact states and low computational overhead relative to same-size ViTs; per-frame latency remains nearly unchanged during memory scaling. On THUMOS14 and SSv2, MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts, GFLOPs, and GPU peak. Compared with TRecViT-Large, MeT-Large uses 92.7% less persistent state and provides approximately 3.0× faster causal framewise inference. MeT establishes native visual memory as an independently scalable architectural resource, opening a direct route to stronger visual models.</p>
           </details>
           <div class="actions">
-            <a class="button" aria-disabled="true">Paper</a>
+            <a class="button primary" href="https://arxiv.org/abs/2611.37432">Paper</a>
             <a class="button" href="https://github.com/hustvl/MeT">GitHub</a>
             <a class="button" href="#citation">BibTeX</a>
           </div>
@@ -156,7 +156,7 @@
         <div id="ssv2-cases" class="case-grid"></div>
       </section>
       <div id="additional-case-figures" class="figure-grid"></div>
-      <noscript><p>Enable JavaScript to view the interactive results.</p></noscript>
+      <noscript><p>Enable JavaScript to view the interactive results. See the <a href="https://arxiv.org/abs/2611.37432">paper and supplementary material</a> for the complete results.</p></noscript>
     </section>
     <section id="contact" class="section band" aria-labelledby="contact-title">
       <div class="shell">
@@ -176,8 +176,17 @@
           <h2 id="citation-title">BibTeX</h2>
         </header>
         <div class="citation-box">
-          <button class="citation-copy" type="button" id="copy-citation" hidden>Copy BibTeX</button>
-          <pre id="bibtex"><code>Coming soon</code></pre>
+          <button class="citation-copy" type="button" id="copy-citation">Copy BibTeX</button>
+          <pre id="bibtex"><code>@misc{xu2026met,
+  title         = {Native Scalable Memory Models with Transformers},
+  author        = {Xu, Ziyang and Cascone, Lucia and Castiglione, Aniello
+                   and Nappi, Michele and Liu, Wenyu and Wang, Xinggang},
+  year          = {2026},
+  eprint        = {2611.37432},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.37432}
+}</code></pre>
         </div>
         <p id="copy-status" class="copy-status" role="status"></p>
       </div>
