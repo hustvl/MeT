@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.37432"><img src="https://img.shields.io/badge/Paper-Preprint-orange" alt="Paper: Preprint"></a>
+  <a href="https://arxiv.org/abs/2611.37432"><img src="https://img.shields.io/badge/arXiv-2611.37432-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv:2611.37432"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue" alt="License: Apache 2.0"></a>
   <a href="https://hustvl.github.io/MeT/"><img src="https://img.shields.io/badge/Project_Page-https%3A%2F%2Fhustvl.github.io%2FMeT-purple" alt="Project Page: MeT"></a>
 </p>
