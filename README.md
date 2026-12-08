@@ -31,6 +31,20 @@
   <a href="assets/met-qualitative.webp"><img src="assets/met-qualitative.webp" width="820" alt="Figure 6. THUMOS14 framewise action scores and SSv2 clip-level predictions for ViT-Large, TRecViT-Large, and MeT-Large."></a>
 </p>
 
+## What MeT Can Bring
+
+**Give visual models a memory you can scale.** Understanding what is happening now often depends on what happened before. MeT brings that context into the visual model itself and makes memory capacity an explicit architectural choice.
+
+- **A new axis for scaling visual models.** MeT lets you increase memory capacity while keeping the spatial backbone's width and depth fixed. Our studies show that wider memory improves accuracy, and larger MeT models provide complementary gains. This opens a design space in which perception capacity and memory capacity can be explored separately and together.
+
+- **Memory that shapes how the model sees.** As each frame arrives, MeT updates internal states and feeds retained context back into visual features at multiple depths. Past observations actively shape the current representation. This is what *native visual memory* means in MeT: persistent context participates in the model's own feature computation.
+
+- **Persistent context with a bounded state footprint.** For a chosen architecture and memory width, each video stream carries a fixed-size state as more frames arrive. Widening that state improves accuracy with nearly unchanged per-frame latency on THUMOS14. Memory becomes a practical resource to scale, with compact states and low computational overhead.
+
+- **A foundation to build on.** MeT builds on pretrained ViTs, giving researchers a familiar starting point for designing models with persistent visual context. For research in streaming perception, embodied AI, and multimodal systems, it offers an architecture for exploring how visual memory should be represented, updated, and scaled.
+
+**MeT expands visual model scaling to include the capacity to retain and use visual context.**
+
 ## Highlights
 
 - **Native visual memory as an independently scalable architectural resource.** Memory Transformer (MeT) interleaves ViT blocks with recurrent stages that carry token histories across frames and feed them back into spatial computation through residual readouts. The recurrent width sets memory capacity independently of the backbone's width and depth. The retained state stays bounded as the input sequence grows.
