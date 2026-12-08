@@ -15,7 +15,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script defer src="assets/data.js?v=17"></script>
   <script defer src="app.js"></script>
 </head>
@@ -26,6 +26,7 @@
       <a class="brand" href="#main" aria-label="MeT home"><img src="assets/icon.png" alt="" width="31" height="31">MeT</a>
       <nav aria-label="Page sections">
         <a href="#scaling">Scaling</a>
+        <a href="#why-met">Why MeT</a>
         <a href="#architecture">Architecture</a>
         <a href="#results">Results</a>
         <a href="#showcases">Showcases</a>
@@ -112,6 +113,33 @@
         <div><strong id="large-ssv2-gain"></strong><p>MeT-Large over ViT-Large · SSv2</p></div>
         <div><strong>-92.7<span>% state</span></strong><p>MeT-Large vs. TRecViT-Large · THUMOS14</p></div>
         <div><strong>≈3.0<span>× speed</span></strong><p>Causal inference vs. TRecViT-Large · THUMOS14</p></div>
+      </div>
+    </section>
+    <section id="why-met" class="section band benefits" aria-labelledby="benefits-title">
+      <div class="shell">
+        <header class="section-heading">
+          <p class="overline">Why it matters</p>
+          <h2 id="benefits-title">What MeT can bring</h2>
+          <p><strong>Give visual models a memory you can scale.</strong> Understanding what is happening now often depends on what happened before. MeT brings that context into the visual model itself and makes memory capacity an explicit architectural choice.</p>
+        </header>
+        <div class="benefits-grid">
+          <article class="benefit">
+            <h3>A new axis for scaling visual models</h3>
+            <p>MeT lets you increase memory capacity while keeping the spatial backbone's width and depth fixed. Our studies show that wider memory improves accuracy, and larger MeT models provide complementary gains. This opens a design space in which perception capacity and memory capacity can be explored separately and together.</p>
+          </article>
+          <article class="benefit">
+            <h3>Memory that shapes how the model sees</h3>
+            <p>As each frame arrives, MeT updates internal states and feeds retained context back into visual features at multiple depths. Past observations actively shape the current representation. This is what <em>native visual memory</em> means in MeT: persistent context participates in the model's own feature computation.</p>
+          </article>
+          <article class="benefit">
+            <h3>Persistent context with a bounded state footprint</h3>
+            <p>For a chosen architecture and memory width, each video stream carries a fixed-size state as more frames arrive. Widening that state improves accuracy with nearly unchanged per-frame latency on THUMOS14. Memory becomes a practical resource to scale, with compact states and low computational overhead.</p>
+          </article>
+          <article class="benefit">
+            <h3>A foundation to build on</h3>
+            <p>MeT builds on pretrained ViTs, giving researchers a familiar starting point for designing models with persistent visual context. For research in streaming perception, embodied AI, and multimodal systems, it offers an architecture for exploring how visual memory should be represented, updated, and scaled.</p>
+          </article>
+        </div>
       </div>
     </section>
     <section id="architecture" class="section shell">
