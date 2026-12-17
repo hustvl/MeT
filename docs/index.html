@@ -12,12 +12,14 @@
   <meta property="og:description" content="Scale visual memory independently. Explore two scaling axes and see how MeT interprets visual sequences over time.">
   <meta property="og:url" content="https://hustvl.github.io/MeT/">
   <meta property="og:image" content="https://hustvl.github.io/MeT/assets/share.png">
+  <meta property="og:image:alt" content="MeT — Same backbone. More visual memory. Four violet memory stages extend from the twelve blue spatial blocks of MeT-Base.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script defer src="assets/data.js?v=17"></script>
   <script defer src="app.js"></script>
+  <script defer src="memory.js?v=20"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +47,36 @@
             <span>Memory Models</span>
             <span>with Transformers</span>
           </h1>
+        </div>
+        <figure class="memory-figure" aria-label="Explore memory scaling in MeT">
+          <div class="memory-scene">
+            <p class="memory-headline">Same backbone.<br><span>More visual memory.</span></p>
+            <img src="assets/memory.webp" width="1240" height="780" alt="MeT-Base keeps all twelve blue spatial blocks fixed as four violet memory stages after blocks 3, 6, 9 and 12 grow wider.">
+            <canvas id="memory-view" role="img" hidden></canvas>
+            <div class="model-facts" aria-hidden="true">
+              <span>12 spatial blocks</span>
+              <span>4 memory stages</span>
+            </div>
+          </div>
+          <figcaption>
+            <div class="memory-model">
+              <label class="stage-label" for="memory-model"><i aria-hidden="true"></i>Model</label>
+              <select id="memory-model" autocomplete="off" disabled>
+                <option>MeT-Small</option>
+                <option selected>MeT-Base</option>
+                <option>MeT-Large</option>
+              </select>
+            </div>
+            <div class="width-picker">
+              <div class="width-heading">
+                <span class="stage-label" id="width-label"><i aria-hidden="true"></i>Memory width <var>H</var></span>
+                <button class="width-auto" type="button" aria-label="Cycle through memory widths" aria-pressed="true" hidden>Auto</button>
+              </div>
+              <div class="widths" role="group" aria-labelledby="width-label">384</div>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="hero-info">
           <p class="hero-deck">Making native visual memory an independently scalable architectural resource, establishing two scaling trends with compact states and low computational overhead</p>
           <ul class="authors" aria-label="Authors">
             <li><a href="https://ziyangxu.top/">Ziyang Xu</a><sup>1</sup></li><li>Lucia Cascone<sup>2</sup></li><li>Aniello Castiglione<sup>2</sup></li>
@@ -62,12 +94,20 @@
             <a class="button" href="#citation">BibTeX</a>
           </div>
         </div>
-        <div id="scaling" class="explorer">
-          <div class="explorer-head">
-            <div>
-              <h2>Two axes of scaling</h2>
-            </div>
-          </div>
+      </div>
+    </section>
+    <section aria-label="Controlled comparisons" class="results-strip">
+      <div class="shell stats">
+        <div><strong id="large-thumos-gain"></strong><p>MeT-Large over ViT-Large · THUMOS14</p></div>
+        <div><strong id="large-ssv2-gain"></strong><p>MeT-Large over ViT-Large · SSv2</p></div>
+        <div><strong>-92.7<span>% state</span></strong><p>MeT-Large vs. TRecViT-Large · THUMOS14</p></div>
+        <div><strong>≈3.0<span>× speed</span></strong><p>Causal inference vs. TRecViT-Large · THUMOS14</p></div>
+      </div>
+    </section>
+    <section id="scaling" class="shell scaling-section" aria-labelledby="scaling-title">
+      <div class="explorer">
+        <div class="scaling-settings">
+          <h2 id="scaling-title">Two axes of scaling</h2>
           <div class="chart-controls">
             <div class="segments" role="group" aria-label="Scaling axis">
               <button type="button" data-axis="capacity" aria-pressed="true">Memory capacity</button>
@@ -79,6 +119,13 @@
               <label hidden><span>Metric</span><select id="size-metric"></select></label>
             </div>
           </div>
+          <p class="chart-caption">
+            <span id="capacity-caption">Measured accuracy at fixed backbone and memory layout. MeT backbones are initialized from official ImageNet-1K-pretrained ViT weights.</span>
+            <span id="size-caption" hidden>Controlled comparisons at matched spatial backbone sizes. At each size, the MeT and ViT backbones are initialized from the same official ImageNet-1K-pretrained ViT weights.</span>
+            The paper describes the experimental setup and evaluation protocol for each benchmark.
+          </p>
+        </div>
+        <div class="scaling-plot">
           <div class="chart-body">
             <div class="chart-heading">
               <p id="chart-stat" class="chart-stat" aria-live="polite"></p>
@@ -86,11 +133,8 @@
             </div>
             <canvas id="scaling-chart" role="img" aria-label="Measured accuracy across recurrent state widths">See the measured values in the table below.</canvas>
           </div>
-          <p class="chart-caption">
-            <span id="capacity-caption">Measured accuracy at fixed backbone and memory layout. MeT backbones are initialized from official ImageNet-1K-pretrained ViT weights.</span>
-            <span id="size-caption" hidden>Controlled comparisons at matched spatial backbone sizes. At each size, the MeT and ViT backbones are initialized from the same official ImageNet-1K-pretrained ViT weights.</span>
-            The paper describes the experimental setup and evaluation protocol for each benchmark.
-          </p>
+        </div>
+        <div class="scaling-details">
           <details id="size-comparison" class="size-comparison" hidden>
             <summary>Accuracy gains and resource ratios</summary>
             <div class="size-summary">
@@ -105,14 +149,6 @@
             <div class="table-scroll" tabindex="0" aria-label="Measured accuracy and resource values"><table id="chart-data-table"></table></div>
           </details>
         </div>
-      </div>
-    </section>
-    <section aria-label="Controlled comparisons" class="results-strip">
-      <div class="shell stats">
-        <div><strong id="large-thumos-gain"></strong><p>MeT-Large over ViT-Large · THUMOS14</p></div>
-        <div><strong id="large-ssv2-gain"></strong><p>MeT-Large over ViT-Large · SSv2</p></div>
-        <div><strong>-92.7<span>% state</span></strong><p>MeT-Large vs. TRecViT-Large · THUMOS14</p></div>
-        <div><strong>≈3.0<span>× speed</span></strong><p>Causal inference vs. TRecViT-Large · THUMOS14</p></div>
       </div>
     </section>
     <section id="why-met" class="section band benefits" aria-labelledby="benefits-title">
