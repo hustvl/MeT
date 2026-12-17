@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="assets/met-memory-scaling-loop.gif"><img src="assets/met-memory-scaling-loop.gif" width="820" alt="MeT — A new axis of scaling. Four purple memory stages grow wider while the twelve blue Transformer blocks stay fixed."></a>
+</p>
+
 <h1 align="center">Native Scalable Memory Models with Transformers</h1>
 
 <p align="center"><em><strong> MeT makes native visual memory an independently scalable architectural resource, establishing two scaling trends with compact states and low computational overhead</strong></em></p>
